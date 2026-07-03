@@ -1,0 +1,25 @@
+# kubectl apply -f luis-sanchez-37-deployment-usuarios.yml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: luis-sanchez-37-deployment-usuarios
+  namespace: luis-sanchez-37-namespace-usuarios
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: luis-sanchez-37-usuarios
+  template:
+    metadata:
+      labels:
+        app: luis-sanchez-37-usuarios
+    spec:
+      containers:
+      - name: luis-sanchez-37-container-usuarios
+        image: 50luisangelsanchezromero/luis-sanchez-ms-usuarios:1.0
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8082
+        envFrom:
+        - secretRef:
+            name: luis-sanchez-37-secret-usuarios

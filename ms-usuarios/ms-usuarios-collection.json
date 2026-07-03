@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "ms-usuarios",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8082",
+      "type": "string"
+    },
+    {
+      "key": "usuario_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "rol_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET - Listar usuarios activos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/usuarios",
+          "host": ["{{base_url}}"],
+          "path": ["api", "usuarios"]
+        }
+      }
+    },
+    {
+      "name": "GET - Buscar usuario por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/usuarios/{{usuario_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "usuarios", "{{usuario_id}}"]
+        }
+      }
+    },
+    {
+      "name": "POST - Crear usuario (consume ms-roles)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"luis.sanchez\",\n  \"email\": \"luis.sanchez@vallegrande.edu.pe\",\n  \"roleId\": \"{{rol_id}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/usuarios",
+          "host": ["{{base_url}}"],
+          "path": ["api", "usuarios"]
+        }
+      }
+    },
+    {
+      "name": "POST - Crear usuario 2",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"ana.garcia\",\n  \"email\": \"ana.garcia@vallegrande.edu.pe\",\n  \"roleId\": \"2\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/usuarios",
+          "host": ["{{base_url}}"],
+          "path": ["api", "usuarios"]
+        }
+      }
+    },
+    {
+      "name": "PUT - Actualizar usuario",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"luis.sanchez.updated\",\n  \"email\": \"luis.updated@vallegrande.edu.pe\",\n  \"roleId\": \"1\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/usuarios/{{usuario_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "usuarios", "{{usuario_id}}"]
+        }
+      }
+    },
+    {
+      "name": "DELETE - Eliminar usuario (soft delete)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/usuarios/{{usuario_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "usuarios", "{{usuario_id}}"]
+        }
+      }
+    }
+  ]
+}

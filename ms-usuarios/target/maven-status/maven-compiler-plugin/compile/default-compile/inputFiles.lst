@@ -1,0 +1,11 @@
+C:\Users\luisp\Downloads\simulacro\arquitectura_hex\ms-usuarios\src\main\java\pe\edu\vallegrande\msusuarios\application\port\in\IUsuarioServicePort.java
+C:\Users\luisp\Downloads\simulacro\arquitectura_hex\ms-usuarios\src\main\java\pe\edu\vallegrande\msusuarios\application\port\out\IRolClientPort.java
+C:\Users\luisp\Downloads\simulacro\arquitectura_hex\ms-usuarios\src\main\java\pe\edu\vallegrande\msusuarios\application\port\out\IUsuarioRepositoryPort.java
+C:\Users\luisp\Downloads\simulacro\arquitectura_hex\ms-usuarios\src\main\java\pe\edu\vallegrande\msusuarios\application\service\UsuarioService.java
+C:\Users\luisp\Downloads\simulacro\arquitectura_hex\ms-usuarios\src\main\java\pe\edu\vallegrande\msusuarios\domain\model\Rol.java
+C:\Users\luisp\Downloads\simulacro\arquitectura_hex\ms-usuarios\src\main\java\pe\edu\vallegrande\msusuarios\domain\model\Usuario.java
+C:\Users\luisp\Downloads\simulacro\arquitectura_hex\ms-usuarios\src\main\java\pe\edu\vallegrande\msusuarios\infrastructure\adapter\in\rest\UsuarioRest.java
+C:\Users\luisp\Downloads\simulacro\arquitectura_hex\ms-usuarios\src\main\java\pe\edu\vallegrande\msusuarios\infrastructure\adapter\out\client\RolClientAdapter.java
+C:\Users\luisp\Downloads\simulacro\arquitectura_hex\ms-usuarios\src\main\java\pe\edu\vallegrande\msusuarios\infrastructure\adapter\out\persistence\UsuarioRepository.java
+C:\Users\luisp\Downloads\simulacro\arquitectura_hex\ms-usuarios\src\main\java\pe\edu\vallegrande\msusuarios\infrastructure\adapter\out\persistence\UsuarioRepositoryAdapter.java
+C:\Users\luisp\Downloads\simulacro\arquitectura_hex\ms-usuarios\src\main\java\pe\edu\vallegrande\msusuarios\MsUsuariosApplication.java

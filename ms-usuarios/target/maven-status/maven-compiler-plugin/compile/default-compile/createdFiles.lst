@@ -1,0 +1,11 @@
+pe\edu\vallegrande\msusuarios\infrastructure\adapter\out\persistence\UsuarioRepositoryAdapter.class
+pe\edu\vallegrande\msusuarios\application\port\out\IRolClientPort.class
+pe\edu\vallegrande\msusuarios\application\port\out\IUsuarioRepositoryPort.class
+pe\edu\vallegrande\msusuarios\MsUsuariosApplication.class
+pe\edu\vallegrande\msusuarios\infrastructure\adapter\out\client\RolClientAdapter.class
+pe\edu\vallegrande\msusuarios\domain\model\Rol.class
+pe\edu\vallegrande\msusuarios\application\port\in\IUsuarioServicePort.class
+pe\edu\vallegrande\msusuarios\infrastructure\adapter\out\persistence\UsuarioRepository.class
+pe\edu\vallegrande\msusuarios\domain\model\Usuario.class
+pe\edu\vallegrande\msusuarios\infrastructure\adapter\in\rest\UsuarioRest.class
+pe\edu\vallegrande\msusuarios\application\service\UsuarioService.class

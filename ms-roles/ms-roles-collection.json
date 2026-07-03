@@ -1,0 +1,104 @@
+{
+  "info": {
+    "name": "ms-roles",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8081",
+      "type": "string"
+    },
+    {
+      "key": "rol_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET - Listar roles activos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/roles",
+          "host": ["{{base_url}}"],
+          "path": ["api", "roles"]
+        }
+      }
+    },
+    {
+      "name": "GET - Buscar rol por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/roles/{{rol_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "roles", "{{rol_id}}"]
+        }
+      }
+    },
+    {
+      "name": "POST - Crear rol (ADMIN)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"ADMIN\",\n  \"description\": \"Administrador del sistema\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/roles",
+          "host": ["{{base_url}}"],
+          "path": ["api", "roles"]
+        }
+      }
+    },
+    {
+      "name": "POST - Crear rol (USER)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"USER\",\n  \"description\": \"Usuario estándar\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/roles",
+          "host": ["{{base_url}}"],
+          "path": ["api", "roles"]
+        }
+      }
+    },
+    {
+      "name": "PUT - Actualizar rol",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"SUPER_ADMIN\",\n  \"description\": \"Superadministrador con todos los permisos\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/roles/{{rol_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "roles", "{{rol_id}}"]
+        }
+      }
+    },
+    {
+      "name": "DELETE - Eliminar rol (soft delete)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/roles/{{rol_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "roles", "{{rol_id}}"]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# kubectl apply -f luis-sanchez-37-service-roles.yml
+apiVersion: v1
+kind: Service
+metadata:
+  name: luis-sanchez-37-service-roles
+  namespace: luis-sanchez-37-namespace-roles
+spec:
+  type: NodePort
+  ports:
+  - port: 8081
+    targetPort: 8081
+    nodePort: 30081
+  selector:
+    app: luis-sanchez-37-roles

@@ -1,0 +1,8 @@
+pe\edu\vallegrande\msroles\infrastructure\adapter\out\persistence\RolRepositoryAdapter.class
+pe\edu\vallegrande\msroles\application\service\RolService.class
+pe\edu\vallegrande\msroles\domain\model\Rol.class
+pe\edu\vallegrande\msroles\infrastructure\adapter\in\rest\RolRest.class
+pe\edu\vallegrande\msroles\MsRolesApplication.class
+pe\edu\vallegrande\msroles\application\port\out\IRolRepositoryPort.class
+pe\edu\vallegrande\msroles\infrastructure\adapter\out\persistence\RolRepository.class
+pe\edu\vallegrande\msroles\application\port\in\IRolServicePort.class

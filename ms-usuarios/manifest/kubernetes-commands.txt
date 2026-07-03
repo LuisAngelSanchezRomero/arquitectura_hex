@@ -1,0 +1,39 @@
+=========
+ MS-USUARIOS
+=========
+
+--- 1. INICIAR MINIKUBE ---
+minikube version
+minikube status
+minikube start
+
+--- 2. BUILD Y PUSH IMAGEN ---
+cd ms-usuarios
+docker build -t 50luisangelsanchezromero/luis-sanchez-ms-usuarios:1.0 .
+docker login -u 50luisangelsanchezromero
+docker push 50luisangelsanchezromero/luis-sanchez-ms-usuarios:1.0
+cd manifest
+
+--- 3. APLICAR MANIFESTS ---
+kubectl apply -f luis-sanchez-37-namespace-usuarios.yml
+kubectl config set-context --current --namespace=luis-sanchez-37-namespace-usuarios
+kubectl apply -f luis-sanchez-37-secret-usuarios.yml
+kubectl apply -f luis-sanchez-37-deployment-usuarios.yml
+kubectl apply -f luis-sanchez-37-service-usuarios.yml
+
+--- 4. VERIFICAR ---
+kubectl get all,secrets -n luis-sanchez-37-namespace-usuarios
+kubectl get pods -n luis-sanchez-37-namespace-usuarios
+kubectl rollout status deployment/luis-sanchez-37-deployment-usuarios -n luis-sanchez-37-namespace-usuarios
+kubectl logs -f deployment/luis-sanchez-37-deployment-usuarios -n luis-sanchez-37-namespace-usuarios
+
+--- 5. PORT-FORWARD ---
+kubectl port-forward service/luis-sanchez-37-service-usuarios 8082:8082 -n luis-sanchez-37-namespace-usuarios
+
+--- 6. PROBAR COMUNICACION ENTRE MICROSERVICIOS ---
+# GET  https://<codespace>-8082.app.github.dev/api/usuarios
+# POST https://<codespace>-8082.app.github.dev/api/usuarios  (consume ms-roles via WebClient)
+
+--- 7. LIMPIAR ---
+kubectl delete namespace luis-sanchez-37-namespace-usuarios
+minikube delete

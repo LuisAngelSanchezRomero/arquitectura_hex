@@ -1,0 +1,33 @@
+name: Docker Hub - ms-usuarios
+
+on:
+  push:
+    branches:
+      - develop
+    paths:
+      - 'ms-usuarios/**'
+  workflow_dispatch:
+
+jobs:
+  dockerhub:
+    name: Build and Push ms-usuarios
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v4
+        with:
+          context: ./ms-usuarios
+          file: ./ms-usuarios/Dockerfile
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/luis-sanchez-ms-usuarios:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/luis-sanchez-ms-usuarios:1.0

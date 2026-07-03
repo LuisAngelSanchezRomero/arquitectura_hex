@@ -1,0 +1,25 @@
+# kubectl apply -f luis-sanchez-37-deployment-roles.yml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: luis-sanchez-37-deployment-roles
+  namespace: luis-sanchez-37-namespace-roles
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: luis-sanchez-37-roles
+  template:
+    metadata:
+      labels:
+        app: luis-sanchez-37-roles
+    spec:
+      containers:
+      - name: luis-sanchez-37-container-roles
+        image: 50luisangelsanchezromero/luis-sanchez-ms-roles:1.0
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8081
+        envFrom:
+        - secretRef:
+            name: luis-sanchez-37-secret-roles
